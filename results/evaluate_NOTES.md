@@ -24,5 +24,6 @@
 
 ## 현재 상태 (2026-12-27)
 
-- 채점한 모델: HS250, EWMA94, GARCH_N, GARCH_T, LSTM_OWN, LSTM_VIX
-- 빠진 모델: LQR_OWN, LQR_VIX (예측 파일 없음). LQR 예측이 `predictions/`에 들어오면 `python evaluate.py`를 다시 실행한다. 코드는 바꿀 필요 없다.
+- 채점한 모델: 8개 전부 (HS250, EWMA94, GARCH_N, GARCH_T, LQR_OWN, LQR_VIX, LSTM_OWN, LSTM_VIX)
+- LSTM 예측: PR #1의 파일을 그대로 사용 (작성자 환경: Apple Silicon CPU, torch 2.15)
+- LQR 예측: PR #3의 노트북 `VaR_2단계_선형분위수회귀_v1.3.ipynb`를 **수정 없이** 위에서부터 실행해 만듦 (nbclient, Intel Mac, Python 3.12.8, scikit-learn 1.9.1, 약 2분 30초). 고른 α는 네 경우 모두 0.001 (`results/tuning_LQR.json`). 예측 4개 파일 모두 `check_predictions` 통과, 분위수 교차 0일
